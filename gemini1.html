@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- =================================================================
+         1. THE HEAD ELEMENT (Diapositivas 4 y 5)
+         Contiene metadatos, título, enlace a estilos, scripts y base URL.
+    ================================================================== -->
+    <meta charset="UTF-8">
+    <meta name="description" content="Ejemplo integrador de la presentación HTML5 Foundations">
+    <meta name="keywords" content="HTML, CSS, JavaScript, Responsive, Semantic">
+    <meta name="author" content="IHC y Tecnologías móviles">
+    <link rel="stylesheet" href="gemini.css">
+    
+    <!-- RESPONSIVE FEATURES (Diapositiva 31): Configuración del Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Demostración HTML5 Foundations - Parte 2</title>
+
+    <!-- Estilos internos CSS -->
+    <style>
+        /* Regla global de caja */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+
+        /* 2. ELEMENT ATTRIBUTES (Diapositivas 7 y 8): Selección por ID y Clase */
+        #main-header {
+            background-color: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .city {
+            background-color: tomato;
+            color: white;
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+        /* RESPONSIVE TEXT SIZE (Diapositiva 33) */
+        .responsive-title {
+            font-size: 5vw; /* Escala según el ancho del viewport */
+        }
+
+        /* Estructura para Layout */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .main-content {
+            flex: 70%;
+            padding: 20px;
+        }
+
+        .sidebar {
+            flex: 30%;
+            background-color: #e0e0e0;
+            padding: 20px;
+        }
+
+        /* MEDIA QUERIES (Diapositiva 34) */
+        @media screen and (max-width: 800px) {
+            .main-content, .sidebar {
+                flex: 100%; /* Cambia a 100% en pantallas menores a 800px */
+            }
+        }
+    </style>
+
+    <script>
+        function myFunction() {
+            alert("¡Hola desde JavaScript!");
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- =================================================================
+         3. SEMANTIC TAGS & LAYOUT (Diapositivas 21, 22 y 23)
+         Estructuración semántica: header, nav, main, section, article, aside, footer
+    ================================================================== -->
+
+    <!-- Encabezado con ID (Diapositiva 8) -->
+    <header id="main-header">
+        <h1 class="responsive-title">HTML5 Foundations - Parte 2</h1>
+        <p>Estructura semántica, formularios y responsive design</p>
+    </header>
+
+    <!-- Menú de navegación semántico -->
+    <nav style="background-color: #444; padding: 10px; text-align: center;">
+        <a href="#texto" style="color: white; margin: 0 10px;">Modificadores</a>
+        <a href="#tablas" style="color: white; margin: 0 10px;">Tablas y Divs</a>
+        <a href="#bloques" style="color: white; margin: 0 10px;">Bloque/Inline</a>
+        <a href="#formularios" style="color: white; margin: 0 10px;">Formularios</a>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="container">
+        <section class="main-content">
+            
+            <!-- =========================================================
+                 4. TEXT MODIFIERS (Diapositivas 10 y 11)
+                 Formateo y modificación de texto
+            ========================================================== -->
+            <article id="texto">
+                <h2>1. Modificadores de Texto</h2>
+                <ul>
+                    <li><b>Texto en negrita (b)</b></li>
+                    <li><em>Texto enfatizado (em)</em></li>
+                    <li><i>Texto en cursiva (i)</i></li>
+                    <li><small>Texto pequeño (small)</small></li>
+                    <li><strong>Texto importante (strong)</strong></li>
+                    <li>Texto con <sub>subíndice (sub)</sub> y <sup>superíndice (sup)</sup></li>
+                    <li><ins>Texto insertado (ins)</ins></li>
+                    <li><del>Texto eliminado (del)</del></li>
+                    <li><mark>Texto resaltado (mark)</mark></li>
+                </ul>
+            </article>
+
+            <hr>
+
+            <!-- =========================================================
+                 5. TABLES, DIVS & IMAGE MAPS (Diapositivas 13, 14, 15 y 16)
+            ========================================================== -->
+            <article id="tablas">
+                <h2>2. Tablas y Contenedores (Divs y Spans)</h2>
+                
+                <!-- Tabla HTML con thead, tbody y celdas -->
+                <h3>Ejemplo de Tabla Semántica</h3>
+                <table border="1" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #ddd;">
+                            <th>No.</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>John Carter</td>
+                            <td>johncarter@mail.com</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Peter Parker</td>
+                            <td>peterparker@mail.com</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Div y Span (Diapositiva 15) -->
+                <h3>Contenedores Div y Span</h3>
+                <div style="color: blue; border: 1px solid blue; padding: 10px; margin-top: 10px;">
+                    <p>Esto es un párrafo dentro de un <strong>div</strong>, <span style="color: red;">y esto es un span (elemento en línea) con texto rojo</span>.</p>
+                </div>
+
+                <!-- Image Map (Diapositiva 16) -->
+                <h3>Mapa de Imagen (Image Map)</h3>
+                <img src="logotipo.png" alt="Workplace" usemap="#workmap" style="max-width:100%; height:auto;">
+                <map name="workmap">
+                    <area shape="rect" coords="34,44,270,350" alt="Computer" href="computer.htm">
+                    <area shape="rect" coords="290,172,333,250" alt="Phone" href="phone.htm">
+                    <area shape="circle" coords="337,300,44" alt="Coffee" href="coffee.htm">
+                </map>
+            </article>
+
+            <hr>
+
+            <!-- =========================================================
+                 6. BLOCK AND INLINE ELEMENTS (Diapositivas 18 y 19)
+            ========================================================== -->
+            <article id="bloques">
+                <h2>3. Elementos de Bloque y en Línea</h2>
+                <p><strong>Elementos a nivel de bloque (Block-level):</strong> Ocupan todo el ancho disponible y empiezan en una nueva línea (ejemplos: <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>).</p>
+                <p><strong>Elementos en línea (Inline):</strong> Solo ocupan el espacio necesario para su contenido (ejemplos: <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;label&gt;</code>).</p>
+            </article>
+
+            <hr>
+
+            <!-- =========================================================
+                 7. FORMS & INPUT TYPES (Diapositivas 25, 26, 27, 28 y 29)
+            ========================================================== -->
+            <article id="formularios">
+                <h2>4. Formularios y Tipos de Inputs</h2>
+                <form action="#" method="post">
+                    
+                    <!-- Agrupación con fieldset y legend -->
+                    <fieldset>
+                        <legend>Datos Personales:</legend>
+                        
+                        <label for="fname">Nombre:</label><br>
+                        <input type="text" id="fname" name="fname" placeholder="Tu nombre"><br><br>
+
+                        <label for="user-pwd">Contraseña:</label><br>
+                        <input type="password" id="user-pwd" name="user-pwd"><br><br>
+
+                        <label for="email">Correo Electrónico:</label><br>
+                        <input type="email" id="email" name="email"><br><br>
+
+                        <label for="birthdate">Fecha de Nacimiento:</label><br>
+                        <input type="date" id="birthdate" name="birthdate"><br><br>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Opciones e Intereses:</legend>
+
+                        <!-- Radio Buttons (Diapositiva 29) -->
+                        <p>Género:</p>
+                        <input type="radio" id="male" name="gender" value="male">
+                        <label for="male">Masculino</label>
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">Femenino</label><br><br>
+
+                        <!-- Checkboxes (Diapositiva 29) -->
+                        <p>Hobbies:</p>
+                        <input type="checkbox" id="sport" name="hobby" value="sports">
+                        <label for="sport">Deportes</label>
+                        <input type="checkbox" id="music" name="hobby" value="music">
+                        <label for="music">Música</label><br><br>
+
+                        <!-- Select / Dropdown -->
+                        <label for="cars">Vehículo preferido:</label>
+                        <select id="cars" name="cars">
+                            <option value="ferrari">Ferrari</option>
+                            <option value="porsche">Porsche</option>
+                        </select><br><br>
+
+                        <!-- Datalist Element (Diapositiva 25) -->
+                        <label for="browser-input">Navegador preferido:</label>
+                        <input list="browsers" id="browser-input" name="browser">
+                        <datalist id="browsers">
+                            <option value="Internet Explorer">
+                            <option value="Firefox">
+                            <option value="Chrome">
+                            <option value="Opera">
+                            <option value="Safari">
+                        </datalist><br><br>
+
+                        <!-- Textarea -->
+                        <label for="address">Dirección:</label><br>
+                        <textarea id="address" name="address" rows="3" cols="30"></textarea>
+                    </fieldset>
+
+                    <br>
+                    <input type="submit" value="Enviar Formulario">
+                    <input type="reset" value="Limpiar">
+                    <input type="button" value="Botón JavaScript" onclick="myFunction()">
+                </form>
+            </article>
+
+            <hr>
+
+            <!-- =========================================================
+                 8. RESPONSIVE IMAGES & PICTURE TAG (Diapositiva 32)
+            ========================================================== -->
+            <article>
+                <h2>5. Imágen Adaptable (&lt;picture&gt;)</h2>
+                <picture>
+                    <source srcset="img_smallflower.jpg" media="(max-width: 600px)">
+                    <source srcset="img_flowers.jpg" media="(max-width: 1500px)">
+                    <img src="img_flowers.jpg" alt="Flores" style="width:100%; max-width: 400px; height:auto;">
+                </picture>
+            </article>
+
+        </section>
+
+        <!-- Barra lateral (Aside) para contenidos complementarios (Diapositiva 22) -->
+        <aside class="sidebar">
+            <h2 class="city">Ciudades (Class Demo)</h2>
+            <p>Londres, París y Tokio son ejemplos de clases CSS reutilizables.</p>
+            
+            <h3>Detalles Adicionales</h3>
+            <details>
+                <summary>Haz clic para desplegar información</summary>
+                <p>Las etiquetas <code>&lt;details&gt;</code> y <code>&lt;summary&gt;</code> permiten mostrar u ocultar contenido sin necesidad de usar scripts.</p>
+            </details>
+        </aside>
+    </main>
+
+    <!-- Pie de página semántico (Diapositiva 22) -->
+    <footer style="background-color: #222; color: white; text-align: center; padding: 15px; margin-top: 20px;">
+        <p>&copy; 2026 Universidad Peruana de Ciencias Aplicadas - HCI for Design</p>
+    </footer>
+
+</body>
+</html>

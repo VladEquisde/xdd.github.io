@@ -1,0 +1,234 @@
+/* ==========================================================================
+   HOJA DE ESTILOS EXTERNA: styles.css
+   Basada en la presentación "CSS3 and Responsive Design - Parte 2"
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. RESET GLOBAL & BOX MODEL (Diapositivas 45 y 70)
+   -------------------------------------------------------------------------- */
+* {
+    /* box-sizing: border-box incluye el padding y border dentro del alto/ancho total */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif; /* Propiedades de Tipografía (Diapositiva 60) */
+    line-height: 1.6;                          /* Formato de texto (Diapositiva 62) */
+    color: #333333;
+    /* BACKGROUND SHORTHAND (Diapositivas 42 y 43): color, imagen, repetición, posición */
+    background: #f4f4f9 url("img_tree.png") no-repeat right top fixed;
+}
+
+/* --------------------------------------------------------------------------
+   2. ENCABEZADO Y NAVEGACIÓN (HEADER & NAV)
+   -------------------------------------------------------------------------- */
+#main-header {
+    background-color: #333333;
+    color: #ffffff;
+    padding: 20px;                             /* Padding del Box Model (Diapositiva 51) */
+    text-align: center;                        /* Formato de texto (Diapositiva 62) */
+    /* SHORTHAND BORDER (Diapositiva 48): width, style, color */
+    border-bottom: 5px solid #4CAF50;
+}
+
+/* RESPONSIVE TEXT SIZE (Diapositiva 70) */
+.responsive-title {
+    font-size: 5vw;                            /* Unidad vw (Viewport Width) */
+    text-shadow: 2px 2px 5px #000000;          /* Sombra de texto (Diapositiva 62) */
+}
+
+/* Estilos para el menú de navegación */
+nav {
+    background-color: #444444;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: #ffffff;
+    margin: 0 10px;                            /* Margen para espaciado (Diapositiva 50) */
+    text-decoration: none;                     /* Elimina el subrayado (Diapositiva 62) */
+    font-weight: bold;                         /* Grosor de fuente (Diapositiva 60) */
+}
+
+nav a:hover {
+    color: #4CAF50;
+}
+
+/* --------------------------------------------------------------------------
+   3. FLEXBOX CONTAINER (Diapositivas 52, 53, 54 y 55)
+   -------------------------------------------------------------------------- */
+.container {
+    display: flex;                             /* Activa el layout de Flexbox */
+    flex-direction: row;                       /* Dirección principal (eje row) */
+    flex-wrap: wrap;                           /* Permite que los elementos pasen a otra línea */
+    margin: 20px;                              /* Margen exterior */
+}
+
+/* Flex items principales y sidebar */
+.main-content {
+    flex: 70%;                                 /* Tamaño relativo en el flex container */
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;                         /* Borde redondeado (Diapositiva 49) */
+    /* Borde personalizado (Diapositiva 47) */
+    border-left: 6px solid #4CAF50;
+}
+
+.sidebar {
+    flex: 30%;
+    background-color: #e0e0e0;
+    padding: 20px;
+    border-radius: 8px;
+    /* MARGIN SHORTHAND: top right bottom left (Diapositiva 50) */
+    margin-left: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   4. FORMATO DE TEXTO Y CLASES REUTILIZABLES (Diapositivas 46, 49, 60 y 62)
+   -------------------------------------------------------------------------- */
+.city {
+    background-color: tomato;
+    color: white;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;                        /* Borde redondeado suave (Diapositiva 49) */
+}
+
+article {
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-family: "Georgia", serif;
+    color: #4CAF50;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #ddd;             /* Borde inferior */
+}
+
+/* Ejemplo de modificadores y pseudo-clases en listas */
+ul {
+    padding-left: 20px;
+}
+
+ul li {
+    margin-bottom: 5px;
+}
+
+/* --------------------------------------------------------------------------
+   5. TABLAS (Diapositivas 64 y 65)
+   -------------------------------------------------------------------------- */
+table {
+    width: 100%;                               /* Dimensiones (Diapositiva 57 y 58) */
+    border-collapse: collapse;                 /* Elimina espacio entre bordes de celdas */
+    margin-top: 15px;
+}
+
+table, th, td {
+    border: 1px solid #DDDDDD;                  /* Borde básico */
+}
+
+th {
+    height: 50px;
+    background-color: #4CAF50;
+    color: white;
+    text-align: left;
+    padding: 10px;
+}
+
+td {
+    height: 40px;
+    padding: 10px;
+    vertical-align: middle;                    /* Alineación vertical */
+}
+
+/* Filas alternadas (Zebra striping) y efecto Hover */
+tbody tr:nth-child(odd) {
+    background-color: #f2f2f2;
+}
+
+tbody tr:hover {
+    background-color: rgba(255, 251, 86, 0.43); /* Fondo semitransparente al pasar el cursor */
+}
+
+/* --------------------------------------------------------------------------
+   6. DIMENSIONES, DIVS & SPANS (Diapositivas 57 y 58)
+   -------------------------------------------------------------------------- */
+div.demo-box {
+    color: #0000ff;
+    border: 2px dashed #0000ff;                 /* Borde punteado/discontinuo (Diapositiva 46) */
+    padding: 15px;
+    min-height: 50px;                           /* Dimensiones mínimas */
+    max-width: 100%;                           /* Ancho máximo adaptativo */
+    background-color: #e6f2ff;
+}
+
+/* --------------------------------------------------------------------------
+   7. FORMULARIOS (BOX MODEL Y BORDES EN INPUTS)
+   -------------------------------------------------------------------------- */
+fieldset {
+    border: 1px solid #cccccc;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+}
+
+legend {
+    font-weight: bold;
+    color: #333333;
+    padding: 0 5px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background-color: #45a049;
+}
+
+/* --------------------------------------------------------------------------
+   8. MEDIA QUERIES & RESPONSIVE DESIGN (Diapositivas 68 y 70)
+   -------------------------------------------------------------------------- */
+/* Adaptación para pantallas con ancho menor o igual a 800px (Tablets y Smartphones) */
+@media screen and (max-width: 800px) {
+    .container {
+        flex-direction: column;                /* Cambia el eje principal de fila a columna */
+    }
+
+    .main-content, 
+    .sidebar {
+        flex: 100%;                             /* Ocupan el 100% del ancho del Viewport */
+        margin-left: 0;                         /* Restablece el margen lateral */
+        margin-bottom: 15px;
+    }
+
+    nav a {
+        display: inline-block;                 /* Facilita la interacción táctil */
+        padding: 8px 5px;
+    }
+}
